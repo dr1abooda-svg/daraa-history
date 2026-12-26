@@ -195,9 +195,32 @@ function atlas() {
   const coordinates = catalog.places.filter(place=>Array.isArray(place.point));
   let map, pins;
   if (window.L && coordinates.length) {
+    const center = coordinates.find(place=>place.id==="city") ?? coordinates[0];
     mapNode.hidden = false;
-    map = L.map(mapNode,{minZoom:7,maxZoom:17,scrollWheelZoom:false,attributionControl:false}).setView(coordinates[0].point,12);
-    L.control.attribution({prefix:""}).addAttribution('<a href="https://www.geonames.org">GeoNames</a>').addTo(map);
+    map = L.map(mapNode,{minZoom:7,maxZoom:17,scrollWheelZoom:false,attributionControl:false,zoomControl:false}).setView(center.point,12);
+    L.control.attribution({prefix:""}).addAttribution('<a href="https://www.openstreetmap.org/copyright">مساهمو OpenStreetMap</a> | <a href="https://www.geonames.org">GeoNames</a>').addTo(map);
+    L.control.zoom({zoomInTitle:"كبّر الخريطة",zoomOutTitle:"صغّر الخريطة"}).addTo(map);
+    L.control.scale({imperial:false}).addTo(map);
+    const lineStyles = {
+      road:{label:"الطرق",color:"#5f5b4b",weight:2.3,opacity:.66},
+      rail:{label:"مسارات السكك المرسومة",color:"#17334e",weight:3.2,dashArray:"5 4"},
+      water:{label:"المياه",color:"#26798a",weight:2.8}
+    };
+    const layers = {};
+    const sourceLayers = new Map();
+    const previousLayers = parameters().get("layers");
+    for (const [type,style] of Object.entries(lineStyles)) {
+      const lines = (window.daraaAtlasLines || []).filter(way=>way.type===type);
+      layers[style.label] = L.layerGroup(lines.map(line=>L.polyline(line.points,
+        {color:style.color,weight:style.weight,opacity:style.opacity??.85,dashArray:style.dashArray,interactive:false})));
+      sourceLayers.set(type,layers[style.label]);
+      if (previousLayers===null || previousLayers.split(",").includes(type)) layers[style.label].addTo(map);
+    }
+    L.control.layers({},layers,{collapsed:false,position:"topright"}).addTo(map);
+    map.on("overlayadd overlayremove",() => {
+      const active = [...sourceLayers].filter(([,layer])=>map.hasLayer(layer)).map(([type])=>type);
+      setQuery({layers:active.length===sourceLayers.size?"":active.join(",")||"none"});
+    });
     pins = L.layerGroup().addTo(map);
     map.on("moveend",() => {
       const center = map.getCenter();
@@ -208,6 +231,14 @@ function atlas() {
     const lat = Number(state.get("lat"));
     const lon = Number(state.get("lon"));
     if (zoom>=7 && zoom<=17 && Math.abs(lat-32.619)<1 && Math.abs(lon-36.1)<1) map.setView([lat,lon],zoom);
+    else if (filters.place.value) {
+      const point = coordinates.find(p=>p.id===filters.place.value);
+      if (point) map.setView(point.point,12);
+    }
+    filters.place.addEventListener("change",() => {
+      const point = coordinates.find(p=>p.id===filters.place.value);
+      if (point) map.panTo(point.point);
+    });
   }
 
   function render() {
@@ -230,8 +261,8 @@ function atlas() {
       const link = element("a",p.title);
       link.href = "place-"+p.id+".html";
       popup.append(link,element("p",p.note));
-      L.circleMarker(p.point,{radius:9,fillColor:"#a77836",fillOpacity:.9,color:"#172839",weight:2})
-        .bindTooltip(p.title,{permanent:true,direction:"top"}).bindPopup(popup).addTo(pins);
+      L.circleMarker(p.point,{radius:8,fillColor:"#a77836",fillOpacity:.9,color:"#172839",weight:2})
+        .bindTooltip(p.title,{permanent:true,direction:"top",className:"atlas-label"}).bindPopup(popup).addTo(pins);
     }
   }
   for (const field of Object.values(filters)) field.addEventListener("change",render);

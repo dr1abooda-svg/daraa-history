@@ -11,7 +11,7 @@
 <link rel="canonical" href="https://dr1abooda-svg.github.io/daraa-history/explore.html">
 <title>الأطلس وخطّ الزمن | أرشيف درعا</title>
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/leaflet.css"><script defer src="assets/leaflet.js"></script>
+<link rel="stylesheet" href="assets/leaflet.css"><script defer src="assets/leaflet.js"></script><script defer src="assets/atlas-lines.js"></script>
 <link rel="stylesheet" href="assets/archive.css">
 <script defer src="assets/catalog.js"></script>
 <script defer src="assets/archive.js"></script>
@@ -28,15 +28,23 @@
 <main id="main" class="shell" tabindex="-1">
 <header class="page-cover"><h1>الأطلس وخطّ الزمن</h1><p>اختر موضعًا أو طبقةً أو حقبة. يظهر التعيين التقريبي في وصفه، وتبقى المواضع الأخرى في الدليل النصي.</p></header>
 <section class="atlas"><h2>مواضع درعا</h2><div class="filters" id="atlas-filters" hidden>
-<label>الموضع<select id="map-place" name="map-place"><option value="">الكلّ</option><option value="city">درعا</option><option value="mahatta">درعا المحطّة</option><option value="balad">درعا البلد</option><option value="karak">الكرك</option><option value="wadi">وادي الزيدي</option><option value="station">محطّة درعا للسكك</option><option value="azraat">أذرعات</option><option value="bosra">بصرى</option></select></label>
-<label>الطبقة<select id="map-layer" name="map-layer"><option value="">الكلّ</option><option value="مدينة">مدينة</option><option value="أحياء">أحياء</option><option value="المياه">المياه</option><option value="السكك">السكك</option><option value="الأسماء التاريخية">الأسماء التاريخية</option><option value="صلات الجوار">صلات الجوار</option></select></label>
+<label>الموضع<select id="map-place" name="map-place"><option value="">الكلّ</option><option value="muzayrib">المزيريب</option><option value="tall-shihab">تل شهاب</option><option value="ramtha">الرمثا</option><option value="camp">مخيّم درعا</option><option value="manshiah">المنشيّة</option><option value="shuhada">حيّ الشهداء</option><option value="umari">الجامع العمري في درعا</option><option value="municipality">بلديّة درعا</option><option value="city">درعا</option><option value="mahatta">درعا المحطّة</option><option value="balad">درعا البلد</option><option value="karak">الكرك</option><option value="wadi">وادي الزيدي</option><option value="station">محطّة درعا للسكك</option><option value="azraat">أذرعات</option><option value="bosra">بصرى</option></select></label>
+<label>الطبقة<select id="map-layer" name="map-layer"><option value="">الكلّ</option><option value="صلات الجوار">صلات الجوار</option><option value="أحياء">أحياء</option><option value="معالم">معالم</option><option value="مدينة">مدينة</option><option value="المياه">المياه</option><option value="السكك">السكك</option><option value="الأسماء التاريخية">الأسماء التاريخية</option></select></label>
 <label>الحقبة<select id="map-period" name="map-period"><option value="">الكلّ</option><option value="ancient">العصور القديمة</option><option value="medieval">العصور الإسلامية والوسيطة</option><option value="ottoman">العهد العثماني</option><option value="modern">القرن العشرون حتى ٢٠١٠</option><option value="current">منذ ٢٠١١</option></select></label>
 <label>من سنة ميلادية<input type="number" id="map-from"></label>
 <label>إلى سنة ميلادية<input type="number" id="map-to"></label>
 </div><div id="map" class="map-frame" role="region" aria-label="رسم تفاعلي للمواضع المعيّنة في درعا" tabindex="0" hidden></div>
-<p class="meta">المواضع المعيّنة من <a href="https://www.geonames.org">GeoNames</a> بترخيص <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. الرسم يعرض الموضع التمثيلي بحسب المصدر.</p>
+<p class="meta">خطوط الطرق والسكك والمياه من <a href="source-source-osm.html">طبقات طرق وسكك ومياه حول درعا</a> بترخيص <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>. <a href="assets/atlas-lines.js">ملفّ الطبقات</a>. المواضع التمثيلية من <a href="https://www.geonames.org">GeoNames</a> بترخيص <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <p class="meta" id="atlas-status" aria-live="polite"></p>
-<div class="card-grid" id="places"><article class="card place-card" data-place="city">
+<div class="card-grid" id="places"><article class="card place-card" data-place="muzayrib">
+<span class="kicker">صلات الجوار</span><h3><a href="place-muzayrib.html">المزيريب</a></h3><p>بلدة إلى الشمال الغربي من درعا. يربط شرح صورة خزان درعا منشأة المياه ببحيرة المزيريب.</p></article><article class="card place-card" data-place="tall-shihab">
+<span class="kicker">صلات الجوار</span><h3><a href="place-tall-shihab.html">تل شهاب</a></h3><p>بلدة في جوار درعا. تعيّن النقطة موضع البلد في دليل الأسماء الجغرافية.</p></article><article class="card place-card" data-place="ramtha">
+<span class="kicker">صلات الجوار</span><h3><a href="place-ramtha.html">الرمثا</a></h3><p>مدينة أردنية تُدرس صلاتها بدرعا في شواهد الطرق. نقطة الدليل تمثّل المدينة.</p></article><article class="card place-card" data-place="camp">
+<span class="kicker">أحياء</span><h3><a href="place-camp.html">مخيّم درعا</a></h3><p>تضعه الأونروا داخل مدينة درعا وتذكر أن إنشاء قسمه الأقدم يرجع إلى ١٩٥٠.</p></article><article class="card place-card" data-place="manshiah">
+<span class="kicker">أحياء</span><h3><a href="place-manshiah.html">المنشيّة</a></h3><p>تسمية حيّ تظهر في شرح صورة التقرير الحضري لعام ٢٠١٤ ضمن درعا البلد.</p></article><article class="card place-card" data-place="shuhada">
+<span class="kicker">أحياء</span><h3><a href="place-shuhada.html">حيّ الشهداء</a></h3><p>يسمّيه تقرير ٢٠١٤ في وصف توزّع الوظائف التجارية في المدينة.</p></article><article class="card place-card" data-place="umari">
+<span class="kicker">معالم</span><h3><a href="place-umari.html">الجامع العمري في درعا</a></h3><p>جامع في درعا البلد تُرجع الموسوعة العربية ترميمات فيه إلى أكثر من عهد.</p></article><article class="card place-card" data-place="municipality">
+<span class="kicker">معالم</span><h3><a href="place-municipality.html">بلديّة درعا</a></h3><p>مؤسّسة تظهر في أخبار التعيين وتشكيل اللجنة. لم يُعيّن مبناها من شاهد مكاني في هذا الإصدار.</p></article><article class="card place-card" data-place="city">
 <span class="kicker">مدينة</span><h3><a href="place-city.html">درعا</a></h3><p>نقطة تمثيلية لمدينة درعا بحسب دليل GeoNames.</p></article><article class="card place-card" data-place="mahatta">
 <span class="kicker">أحياء</span><h3><a href="place-mahatta.html">درعا المحطّة</a></h3><p>الشطر الشمالي في وصف التقرير الحضري لسنة ٢٠١٤. يُستكمل تعيين حدوده من خريطة الدراسة.</p></article><article class="card place-card" data-place="balad">
 <span class="kicker">أحياء</span><h3><a href="place-balad.html">درعا البلد</a></h3><p>الشطر الجنوبي في وصف التقرير الحضري لسنة ٢٠١٤.</p></article><article class="card place-card" data-place="karak">
@@ -51,13 +59,24 @@
 <span class="kicker">١٩٠٤</span><h3>اكتمال المقطع بين دمشق ومعان في رواية دليل السكك</h3><p>يمرّ المقطع بدرعا بحسب الدليل.</p>
 <p class="card-links"><a href="source-rail-handbook.html">Syria and Palestine</a> <a href="article-rail-branches.html">اقرأ الدراسة</a></p></article><article id="event-nantes-daraa-1936" class="card event-card" data-event="nantes-daraa-1936">
 <span class="kicker">كانون الثاني إلى أيّار ١٩٣٦</span><h3>المدّة التي يعيّنها فهرس نانت لدرعا وحوران</h3><p>تأريخ لنطاق الملفّ المفهرس.</p>
-<p class="card-links"><a href="source-nantes-daraa.html">درعا وحوران في فهرس محفوظات نانت</a> <a href="article-nantes-entry.html">اقرأ الدراسة</a></p></article><article id="event-daraa-sheet" class="card event-card" data-event="daraa-sheet">
+<p class="card-links"><a href="source-nantes-daraa.html">درعا وحوران في فهرس محفوظات نانت</a> <a href="article-nantes-entry.html">اقرأ الدراسة</a></p></article><article id="event-decree-mahamid" class="card event-card" data-event="decree-mahamid">
+<span class="kicker">١١ آذار ١٩٤٢</span><h3>إسناد رئاسة بلديّة درعا إلى مفلح المحاميد</h3><p>التاريخ والبند من نصّ المرسوم المنقول.</p>
+<p class="card-links"><a href="source-decree-256.html">مرسوم إسناد رئاسة بلدية درعا إلى مفلح المحاميد</a> <a href="article-muflih-1942.html">اقرأ الدراسة</a></p></article><article id="event-daraa-sheet" class="card event-card" data-event="daraa-sheet">
 <span class="kicker">١٩٤٣</span><h3>طبعة لوحة درعا في سلسلة خرائط جنوب الشام</h3><p>التاريخ من وصف اللوحة في الفهرس.</p>
-<p class="card-links"><a href="source-map-1943.html">Deraâ، لوحة من سلسلة South Levant</a> <a href="article-map-edition.html">اقرأ الدراسة</a></p></article><article id="event-unhabitat-study" class="card event-card" data-event="unhabitat-study">
+<p class="card-links"><a href="source-map-1943.html">Deraâ، لوحة من سلسلة South Levant</a> <a href="article-map-edition.html">اقرأ الدراسة</a></p></article><article id="event-daraa-camp-1950" class="card event-card" data-event="daraa-camp-1950">
+<span class="kicker">١٩٥٠</span><h3>تأسيس القسم الأقدم من مخيّم درعا</h3><p>تأريخ القسم الأقدم في بيان الأونروا.</p>
+<p class="card-links"><a href="source-unrwa-camp-profile.html">Dera’a Camp Profile</a> <a href="article-camp-foundation-1950.html">اقرأ الدراسة</a></p></article><article id="event-water-project-1958" class="card event-card" data-event="water-project-1958">
+<span class="kicker">١٩٥٨</span><h3>تدشين خزان المياه في درعا بحسب شرح الصورة</h3><p>تاريخ السنة في وصف الحافظ.</p>
+<p class="card-links"><a href="source-reservoir-1958.html">تدشين خزان المياه في مدينة درعا عام ١٩٥٨</a> <a href="article-daraa-reservoir-1958.html">اقرأ الدراسة</a></p></article><article id="event-daraa-camp-1967" class="card event-card" data-event="daraa-camp-1967">
+<span class="kicker">١٩٦٧</span><h3>توسّع مخيّم درعا جنوبًا</h3><p>يرد التوسّع في خبر قدوم لاجئين من القنيطرة.</p>
+<p class="card-links"><a href="source-unrwa-camp-profile.html">Dera’a Camp Profile</a> <a href="article-camp-expansion-1967.html">اقرأ الدراسة</a></p></article><article id="event-unhabitat-study" class="card event-card" data-event="unhabitat-study">
 <span class="kicker">حزيران ٢٠١٤</span><h3>وصف موئل الأمم المتحدة لقسمي المدينة</h3><p>تُقيّد أوصاف الأحياء بتاريخ التقرير.</p>
-<p class="card-links"><a href="source-urban-2014.html">City Profile Dara’a. Multi Sector Assessment</a> <a href="article-city-parts-2014.html">اقرأ الدراسة</a></p></article></div></section></main>
+<p class="card-links"><a href="source-urban-2014.html">City Profile Dara’a. Multi Sector Assessment</a> <a href="article-city-parts-2014.html">اقرأ الدراسة</a></p></article><article id="event-safsaf-2020" class="card event-card" data-event="safsaf-2020">
+<span class="kicker">١٢ شباط ٢٠٢٠</span><h3>إعادة افتتاح مدرسة الصفصاف</h3><p>تاريخ الافتتاح بحسب بيان الوكالة الصادر في ١٨ شباط.</p>
+<p class="card-links"><a href="source-safsaf-2020.html">UNRWA inaugurates new school in Dera’a refugee camp</a> <a href="article-safsaf-reopening.html">اقرأ الدراسة</a></p></article></div></section>
+<section class="flow"><div class="section-heading"><h2>خرائط درعا التاريخية</h2><a href="maps.html">قارن اللوحتين</a></div><p>اقرأ ورقة درعا الإقليمية ومخطّط شوماخر جنبًا إلى جنب، مع تاريخ كلّ نسخة ومقياسها.</p></section></main>
 <footer class="site-footer"><div class="shell footer-row">
-<div><a class="footer-title" href="index.html">أرشيف درعا</a><p>مشروع بحثي مستقلّ عن تاريخ المدينة في حوران.</p><small>الإصدار <bdi>0.1.0</bdi></small></div>
+<div><a class="footer-title" href="index.html">أرشيف درعا</a><p>مشروع بحثي مستقلّ عن تاريخ المدينة في حوران.</p><small>الإصدار <bdi>1.0.0</bdi></small></div>
 <nav aria-label="روابط الأرشيف">
 <a href="method.html">المنهج والحقوق</a><a href="sources.html">دليل المصادر</a><a href="questions.html">قيد التحقيق</a><a href="contribute.html">مسوّدة تصحيح</a><a href="saved.html">محفوظاتي</a><a href="releases.html">الإصدارات</a>
 </nav>
