@@ -13,6 +13,7 @@ const normalized = value => String(value ?? "")
   .replace(/[’‘']/g,"").replace(/â/g,"a")
   .replace(/[^\p{L}\p{N}]+/gu," ").trim();
 const literal = value => String(value).normalize("NFC").trim().toLowerCase();
+const withoutDefiniteArticle = word => word.replace(/^ال(?=\p{Script=Arabic}{3,}$)/u,"");
 
 function updateStatus(message, status = qs("[data-status]")) {
   if (status) status.textContent = message;
@@ -79,7 +80,9 @@ function searchArchive() {
         if (aliases.includes(query)) return [record,4];
         if (title.includes(query)) return [record,3];
         if (text.includes(query)) return [record,2];
-        return [record,words.every(word=>title.includes(word)||text.includes(word))?1:0];
+        if (words.every(word=>title.includes(word)||text.includes(word))) return [record,1];
+        const terms = new Set((title+" "+text).split(" ").map(withoutDefiniteArticle));
+        return [record,words.every(word=>title.includes(word)||text.includes(word)||terms.has(withoutDefiniteArticle(word)))?0.5:0];
       }).filter(([,score])=>score>0).sort((a,b)=>b[1]-a[1]);
     results.replaceChildren(...matches.slice(0,120).map(([record])=>resultCard(record)));
     updateStatus(matches.length
